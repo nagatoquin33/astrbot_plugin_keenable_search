@@ -1,0 +1,129 @@
+{
+  "api_keys": {
+    "type": "text",
+    "description": "Keenable API Key（可选，留空即可免 Key 使用）",
+    "hint": "留空将自动调用官方免 Key 公共接口（/public，按 IP 限流）。填写 API Key（keen_...）可获得独立速率限制与每月 100,000 次免费额度，支持多行填写多个 Key 自动轮询。获取地址：https://app.keenable.ai/signup",
+    "obvious_hint": true,
+    "default": ""
+  },
+  "allow_env_api_key": {
+    "type": "bool",
+    "description": "允许读取环境变量 KEENABLE_API_KEY",
+    "hint": "当上面的 API Key 留空时，自动尝试读取系统环境变量 KEENABLE_API_KEY。",
+    "default": true
+  },
+  "fallback_to_keyless": {
+    "type": "bool",
+    "description": "API Key 失效/限流时回退至免 Key 模式",
+    "hint": "默认关闭，避免掩盖 Key 无效或额度耗尽问题；开启后遇到 401/402/429 时会自动改用 /public 免 Key 接口重试。",
+    "default": false
+  },
+  "app_title": {
+    "type": "string",
+    "description": "免 Key 模式应用标识（X-Keenable-Title）",
+    "hint": "Keenable 官方要求免 Key 公共接口携带应用名称请求头。",
+    "default": "AstrBot Keenable Search"
+  },
+  "register_search_tool": {
+    "type": "bool",
+    "description": "注册 LLM 工具 keenable_search",
+    "hint": "开启后，大模型在需要联网搜索时可自动调用 Keenable 搜索。",
+    "default": true
+  },
+  "register_fetch_tool": {
+    "type": "bool",
+    "description": "注册 LLM 工具 keenable_fetch",
+    "hint": "开启后，大模型可调用 Keenable Fetch 批量读取网页干净 Markdown 或按问题定向提取信息。",
+    "default": true
+  },
+  "default_mode": {
+    "type": "string",
+    "description": "默认搜索模式",
+    "hint": "pro 检索更深、质量更高（默认）；realtime 响应最快，适合低延迟场景。",
+    "options": ["pro", "realtime"],
+    "default": "pro"
+  },
+  "max_results": {
+    "type": "int",
+    "description": "默认返回搜索条数",
+    "slider": { "min": 1, "max": 50, "step": 1 },
+    "default": 8
+  },
+  "snippet_max_length": {
+    "type": "int",
+    "description": "默认摘要最大字符数",
+    "hint": "范围 180-10000。适中长度可在保证信息量的同时节省模型上下文。",
+    "slider": { "min": 180, "max": 10000, "step": 100 },
+    "default": 500
+  },
+  "fetch_max_chars": {
+    "type": "int",
+    "description": "LLM 网页抓取单页最大字符数",
+    "hint": "供 keenable_fetch 工具使用的默认正文截断上限。",
+    "slider": { "min": 1000, "max": 50000, "step": 1000 },
+    "default": 12000
+  },
+  "command_fetch_max_chars": {
+    "type": "int",
+    "description": "/kfetch 指令展示最大字符数",
+    "hint": "避免聊天窗口被过长网页刷屏。",
+    "slider": { "min": 500, "max": 20000, "step": 500 },
+    "default": 3000
+  },
+  "default_site": {
+    "type": "string",
+    "description": "默认限定搜索站点（可选）",
+    "hint": "例如 arxiv.org 或 github.com/AstrBotDevs；留空表示搜索全网。",
+    "default": ""
+  },
+  "exclude_domains": {
+    "type": "text",
+    "description": "默认排除域名（可选）",
+    "hint": "每行一个域名（或逗号分隔），例如 pinterest.com、csdn.net。",
+    "default": ""
+  },
+  "disable_cards": {
+    "type": "bool",
+    "description": "禁用 Keenable 摘要卡片（disable_cards）",
+    "hint": "开启后结果仅返回普通网页，不包含 cards.keenable.ai 摘要卡片。",
+    "default": false
+  },
+  "moderation": {
+    "type": "string",
+    "description": "安全内容过滤级别",
+    "hint": "留空为不过滤；moderate 或 strict 会过滤不安全结果。",
+    "options": ["", "moderate", "strict"],
+    "default": ""
+  },
+  "timeout_seconds": {
+    "type": "int",
+    "description": "请求超时时间（秒）",
+    "slider": { "min": 5, "max": 90, "step": 1 },
+    "default": 25
+  },
+  "max_retries": {
+    "type": "int",
+    "description": "可重试错误最大重试次数",
+    "hint": "仅对可重试的 429（等待 <=5s）与 5xx/网络波动生效，不对 401/402/400 重试。",
+    "slider": { "min": 0, "max": 3, "step": 1 },
+    "default": 1
+  },
+  "command_render_image": {
+    "type": "bool",
+    "description": "指令回复转为图片发送",
+    "hint": "使用 AstrBot 内置文转图渲染搜索与抓取结果，失败自动回退为纯文本。",
+    "default": false
+  },
+  "api_base_url": {
+    "type": "string",
+    "description": "Keenable API 地址",
+    "hint": "默认官方地址 https://api.keenable.ai，如使用反代可修改。",
+    "default": "https://api.keenable.ai"
+  },
+  "proxy_url": {
+    "type": "string",
+    "description": "HTTP/HTTPS 代理地址（可选）",
+    "hint": "例如 http://127.0.0.1:7890；留空直连。",
+    "default": ""
+  }
+}

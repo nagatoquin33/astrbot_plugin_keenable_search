@@ -1,0 +1,14 @@
+name: astrbot_plugin_keenable_search
+display_name: Keenable 搜索
+desc: 接入 Keenable (app.keenable.ai) 独立 AI 搜索引擎与网页正文提取 API，提供免 Key 开箱即用及 API Key（每月 10 万次免费额度）双模式，注册 keenable_search / keenable_fetch LLM 工具与聊天指令。
+short_desc: Keenable AI 搜索引擎与网页提取插件
+version: v0.1.0
+author: nagatoquin33
+repo: https://github.com/nagatoquin33/astrbot_plugin_keenable_search
+astrbot_version: ">=4.16,<5"
+tags:
+  - search
+  - web-search
+  - fetch
+  - llm-tool
+  - keenable
